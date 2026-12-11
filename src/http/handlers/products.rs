@@ -15,7 +15,7 @@ pub async fn index(Query(listing): Query<Listing>) -> laravel::Result<Json<Curso
         None => 20,
         Some(raw) => match raw.parse::<u64>() {
             Ok(n) if (1..=100).contains(&n) => n,
-            _ => return invalid!(per_page => "The per page field must be an integer between 1 and 100."),
+            _ => invalid!(per_page => "The per page field must be an integer between 1 and 100."),
         },
     };
 

@@ -74,16 +74,16 @@ pub async fn show(
     }
 
     let (Some(date_from), Some(date_to)) = (filters.date_from, filters.date_to) else {
-        return invalid!(date_from => "The date from and date to fields are required.");
+        invalid!(date_from => "The date from and date to fields are required.");
     };
     if date_to < date_from {
-        return invalid!(date_to => "The date to field must be a date after or equal to date from.");
+        invalid!(date_to => "The date to field must be a date after or equal to date from.");
     }
     let Some(category_ids) = filters.category_ids.filter(|ids| !ids.is_empty()) else {
-        return invalid!(category_ids => "The category ids field is required.");
+        invalid!(category_ids => "The category ids field is required.");
     };
     let Some(region_ids) = filters.region_ids.filter(|ids| !ids.is_empty()) else {
-        return invalid!(region_ids => "The region ids field is required.");
+        invalid!(region_ids => "The region ids field is required.");
     };
 
     let span = date_from.until(date_to)?.get_days() + 1;
